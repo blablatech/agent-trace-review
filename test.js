@@ -8,4 +8,7 @@ let result=run('analyzeTrace(JSON.stringify([{name:"A",durationMs:30,status:"ok"
 assert.equal(result.duration,100);assert.equal(result.tokens,15);assert.equal(result.errors,1);assert.equal(result.slowest.name,'B');
 assert.throws(()=>run('analyzeTrace("not json")'));assert.throws(()=>run('analyzeTrace("[]")'));assert.throws(()=>run('analyzeTrace(JSON.stringify([{name:"A",durationMs:-1,status:"ok"}]))'));assert.throws(()=>run('analyzeTrace(JSON.stringify([{name:"A",durationMs:1,status:"wrong"}]))'));
 
+const sorted=run('(()=>{const a=[{name:"a",durationMs:1,inputTokens:10,outputTokens:2},{name:"b",durationMs:20,inputTokens:1,outputTokens:1}];return [sortSteps(a,"duration").map(r=>r.name),sortSteps(a,"tokens").map(r=>r.name),a.map(r=>r.name)]})()');
+assert.deepEqual(sorted,[['b','a'],['a','b'],['a','b']]);
+assert.throws(()=>run('sortSteps([],"bad")'));
 console.log('All tests passed.');
